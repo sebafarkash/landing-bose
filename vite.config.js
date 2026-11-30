@@ -5,7 +5,7 @@ import vituum from 'vituum';
 import pug from '@vituum/vite-plugin-pug';
 
 export default defineConfig(({ command, isPreview }) => {
-  const base = command === 'build' || isPreview ? '/landing-keepsake-vite/' : '/';
+  const base = command === 'build' || isPreview ? '/landing-bose/' : '/';
 
   return {
     base,
