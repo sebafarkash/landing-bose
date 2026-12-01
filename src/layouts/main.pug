@@ -1,0 +1,21 @@
+doctype html
+html(lang='en')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    link(rel='icon', type='image/svg+xml', href='/favicon.svg')
+    block meta
+    block title
+      title Bose — The world shades. Your music shines.
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(
+      rel='stylesheet',
+      href='https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,800&display=swap'
+    )
+    block styles
+      link(rel='stylesheet', href='/src/styles/main.scss')
+  body
+    include ../includes/svg-sprite.pug
+    block content
+    block scripts

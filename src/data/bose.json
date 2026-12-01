@@ -1,0 +1,184 @@
+{
+  "navItems": [
+    {
+      "label": "Home",
+      "href": "#top"
+    },
+    {
+      "label": "Recommended",
+      "href": "#recommended"
+    },
+    {
+      "label": "Categories",
+      "href": "#categories"
+    },
+    {
+      "label": "How to buy",
+      "href": "#benefits"
+    },
+    {
+      "label": "Contacts",
+      "href": "#contacts"
+    }
+  ],
+  "products": [
+    {
+      "class": "product-card recommended__item",
+      "title": "Bose portable Smart speaker",
+      "category": "Smart home",
+      "price": "$ 399.00",
+      "picture": {
+        "src": "/src/assets/images/product-1-648.jpg",
+        "avifSrcset": "/src/assets/images/product-1-400.avif 400w, /src/assets/images/product-1-648.avif 648w",
+        "webpSrcset": "/src/assets/images/product-1-400.webp 400w, /src/assets/images/product-1-648.webp 648w",
+        "jpegSrcset": "/src/assets/images/product-1-400.jpg 400w, /src/assets/images/product-1-648.jpg 648w",
+        "sizes": "(min-width: 1260px) 324px, (min-width: 744px) 392px, 280px",
+        "alt": "Bose portable Smart speaker in black",
+        "width": 324,
+        "height": 324,
+        "imageClass": "product-card__img"
+      }
+    },
+    {
+      "class": "product-card recommended__item",
+      "title": "SoundLink Flex Bluetooth speaker",
+      "category": "Portable bluetooth",
+      "price": "$ 149.00",
+      "picture": {
+        "src": "/src/assets/images/product-2-648.jpg",
+        "avifSrcset": "/src/assets/images/product-2-400.avif 400w, /src/assets/images/product-2-648.avif 648w",
+        "webpSrcset": "/src/assets/images/product-2-400.webp 400w, /src/assets/images/product-2-648.webp 648w",
+        "jpegSrcset": "/src/assets/images/product-2-400.jpg 400w, /src/assets/images/product-2-648.jpg 648w",
+        "sizes": "(min-width: 1260px) 324px, (min-width: 744px) 392px, 280px",
+        "alt": "SoundLink Flex Bluetooth speaker in black",
+        "width": 324,
+        "height": 324,
+        "imageClass": "product-card__img"
+      }
+    },
+    {
+      "class": "product-card recommended__item",
+      "title": "SoundLink Color Bluetooth speaker II",
+      "category": "Portable bluetooth",
+      "price": "$ 129.00",
+      "picture": {
+        "src": "/src/assets/images/product-3-648.jpg",
+        "avifSrcset": "/src/assets/images/product-3-400.avif 400w, /src/assets/images/product-3-648.avif 648w",
+        "webpSrcset": "/src/assets/images/product-3-400.webp 400w, /src/assets/images/product-3-648.webp 648w",
+        "jpegSrcset": "/src/assets/images/product-3-400.jpg 400w, /src/assets/images/product-3-648.jpg 648w",
+        "sizes": "(min-width: 1260px) 324px, (min-width: 744px) 392px, 280px",
+        "alt": "SoundLink Color Bluetooth speaker II in black",
+        "width": 324,
+        "height": 324,
+        "imageClass": "product-card__img"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "title": "Headphones & earbuds",
+      "items": [
+        {
+          "class": "category-card__media category-card__media--wide",
+          "picture": {
+            "src": "/src/assets/images/category-headphones-1-1344.jpg",
+            "avifSrcset": "/src/assets/images/category-headphones-1-400.avif 400w, /src/assets/images/category-headphones-1-680.avif 680w, /src/assets/images/category-headphones-1-1344.avif 1344w",
+            "webpSrcset": "/src/assets/images/category-headphones-1-400.webp 400w, /src/assets/images/category-headphones-1-680.webp 680w, /src/assets/images/category-headphones-1-1344.webp 1344w",
+            "jpegSrcset": "/src/assets/images/category-headphones-1-400.jpg 400w, /src/assets/images/category-headphones-1-680.jpg 680w, /src/assets/images/category-headphones-1-1344.jpg 1344w",
+            "sizes": "(min-width: 1260px) 672px, (min-width: 744px) 392px, 130px",
+            "alt": "Woman smiling while wearing Bose wireless earbuds",
+            "width": 672,
+            "height": 324,
+            "imageClass": "category-card__img"
+          }
+        },
+        {
+          "class": "category-card__media category-card__media--narrow",
+          "picture": {
+            "src": "/src/assets/images/category-headphones-2-648.jpg",
+            "avifSrcset": "/src/assets/images/category-headphones-2-200.avif 200w, /src/assets/images/category-headphones-2-400.avif 400w, /src/assets/images/category-headphones-2-648.avif 648w",
+            "webpSrcset": "/src/assets/images/category-headphones-2-200.webp 200w, /src/assets/images/category-headphones-2-400.webp 400w, /src/assets/images/category-headphones-2-648.webp 648w",
+            "jpegSrcset": "/src/assets/images/category-headphones-2-200.jpg 200w, /src/assets/images/category-headphones-2-400.jpg 400w, /src/assets/images/category-headphones-2-648.jpg 648w",
+            "sizes": "(min-width: 1260px) 324px, (min-width: 744px) 184px, 130px",
+            "alt": "Woman wearing over-ear Bose headphones outdoors",
+            "width": 324,
+            "height": 324,
+            "imageClass": "category-card__img"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Speakers",
+      "items": [
+        {
+          "class": "category-card__media category-card__media--wide",
+          "picture": {
+            "src": "/src/assets/images/category-speakers-1-1344.jpg",
+            "avifSrcset": "/src/assets/images/category-speakers-1-400.avif 400w, /src/assets/images/category-speakers-1-680.avif 680w, /src/assets/images/category-speakers-1-1344.avif 1344w",
+            "webpSrcset": "/src/assets/images/category-speakers-1-400.webp 400w, /src/assets/images/category-speakers-1-680.webp 680w, /src/assets/images/category-speakers-1-1344.webp 1344w",
+            "jpegSrcset": "/src/assets/images/category-speakers-1-400.jpg 400w, /src/assets/images/category-speakers-1-680.jpg 680w, /src/assets/images/category-speakers-1-1344.jpg 1344w",
+            "sizes": "(min-width: 1260px) 672px, (min-width: 744px) 392px, 130px",
+            "alt": "Blue SoundLink Flex Bluetooth speaker held by strap",
+            "width": 672,
+            "height": 324,
+            "imageClass": "category-card__img"
+          }
+        },
+        {
+          "class": "category-card__media category-card__media--narrow",
+          "picture": {
+            "src": "/src/assets/images/category-speakers-2-648.jpg",
+            "avifSrcset": "/src/assets/images/category-speakers-2-200.avif 200w, /src/assets/images/category-speakers-2-400.avif 400w, /src/assets/images/category-speakers-2-648.avif 648w",
+            "webpSrcset": "/src/assets/images/category-speakers-2-200.webp 200w, /src/assets/images/category-speakers-2-400.webp 400w, /src/assets/images/category-speakers-2-648.webp 648w",
+            "jpegSrcset": "/src/assets/images/category-speakers-2-200.jpg 200w, /src/assets/images/category-speakers-2-400.jpg 400w, /src/assets/images/category-speakers-2-648.jpg 648w",
+            "sizes": "(min-width: 1260px) 324px, (min-width: 744px) 184px, 130px",
+            "alt": "Blue SoundLink Color Bluetooth speaker on wooden table",
+            "width": 324,
+            "height": 324,
+            "imageClass": "category-card__img"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Audio sunglasses",
+      "items": [
+        {
+          "class": "category-card__media category-card__media--narrow",
+          "picture": {
+            "src": "/src/assets/images/category-sunglasses-1-648.jpg",
+            "avifSrcset": "/src/assets/images/category-sunglasses-1-200.avif 200w, /src/assets/images/category-sunglasses-1-400.avif 400w, /src/assets/images/category-sunglasses-1-648.avif 648w",
+            "webpSrcset": "/src/assets/images/category-sunglasses-1-200.webp 200w, /src/assets/images/category-sunglasses-1-400.webp 400w, /src/assets/images/category-sunglasses-1-648.webp 648w",
+            "jpegSrcset": "/src/assets/images/category-sunglasses-1-200.jpg 200w, /src/assets/images/category-sunglasses-1-400.jpg 400w, /src/assets/images/category-sunglasses-1-648.jpg 648w",
+            "sizes": "(min-width: 1260px) 324px, (min-width: 744px) 184px, 130px",
+            "alt": "Man wearing Bose Frames audio sunglasses with blue lenses",
+            "width": 324,
+            "height": 324,
+            "imageClass": "category-card__img"
+          }
+        },
+        {
+          "class": "category-card__media category-card__media--wide",
+          "picture": {
+            "src": "/src/assets/images/category-sunglasses-2-1344.jpg",
+            "avifSrcset": "/src/assets/images/category-sunglasses-2-400.avif 400w, /src/assets/images/category-sunglasses-2-680.avif 680w, /src/assets/images/category-sunglasses-2-1344.avif 1344w",
+            "webpSrcset": "/src/assets/images/category-sunglasses-2-400.webp 400w, /src/assets/images/category-sunglasses-2-680.webp 680w, /src/assets/images/category-sunglasses-2-1344.webp 1344w",
+            "jpegSrcset": "/src/assets/images/category-sunglasses-2-400.jpg 400w, /src/assets/images/category-sunglasses-2-680.jpg 680w, /src/assets/images/category-sunglasses-2-1344.jpg 1344w",
+            "sizes": "(min-width: 1260px) 672px, (min-width: 744px) 392px, 130px",
+            "alt": "Woman wearing classic black Bose audio sunglasses",
+            "width": 672,
+            "height": 324,
+            "imageClass": "category-card__img"
+          }
+        }
+      ]
+    }
+  ],
+  "benefitsList": [
+    "Free 2-day shipping and returns",
+    "90-day risk-free trial",
+    "World class customer service",
+    "My Bose account management"
+  ]
+}
