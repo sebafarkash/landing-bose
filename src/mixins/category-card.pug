@@ -1,0 +1,8 @@
+include picture.pug
+
+mixin category-card(category)
+  article.category-card.l-grid.categories__item
+    each media in category.items
+      div(class=media.class)
+        +responsive-picture(media.picture)
+    h3.category-card__title= category.title
