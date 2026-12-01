@@ -32,8 +32,9 @@
   }
 
   .header__logo-icon {
-    width: 120px;
-    height: 15px;
+    flex-shrink: 0;
+    width: 126.383px;
+    height: 16px;
 
     @include mq(tablet) {
       width: 190px;
