@@ -1,0 +1,9 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .page__header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 20;
+  }
+}
