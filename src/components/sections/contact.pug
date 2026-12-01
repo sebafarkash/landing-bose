@@ -1,0 +1,61 @@
+section#contacts.contact-section
+  .l-container.l-grid
+    h2.section-title.contact-section__title Contact us
+
+    form.contact-form.contact-section__form(
+      action='mailto:hello@miami.com',
+      method='post',
+      enctype='text/plain'
+    )
+      .field.contact-form__field
+        label.visually-hidden(for='contact-name') Name
+        input#contact-name.field__input(
+          type='text',
+          name='name',
+          placeholder='Name',
+          autocomplete='name',
+          required
+        )
+
+      .field.contact-form__field
+        label.visually-hidden(for='contact-email') Email
+        input#contact-email.field__input(
+          type='email',
+          name='email',
+          placeholder='Email',
+          autocomplete='email',
+          required
+        )
+
+      .field.contact-form__field
+        label.visually-hidden(for='contact-message') Message
+        textarea#contact-message.field__input.field__input--textarea(
+          name='message',
+          placeholder='Message',
+          required
+        )
+
+      button.button.contact-form__submit(type='submit') Send
+
+    dl.contacts.contact-section__info
+      .contacts__item
+        dt.contacts__label Phone
+        dd.contacts__value
+          a.contacts__link(href='tel:+12345555555') +1 234 5555-55-55
+      .contacts__item
+        dt.contacts__label Email
+        dd.contacts__value
+          a.contacts__link(href='mailto:hello@miami.com') hello@miami.com
+      .contacts__item
+        dt.contacts__label Address
+        dd.contacts__value
+          a.contacts__link(
+            href='https://maps.google.com/?q=400+first+ave+suite+700+Minneapolis+MN+55401',
+            target='_blank',
+            rel='noopener noreferrer'
+          )
+            | 400 first ave.
+            br
+            | suite 700
+            br
+            | Minneapolis, MN 55401

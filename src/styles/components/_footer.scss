@@ -1,0 +1,43 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .footer {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    margin-top: var(--space-footer-mobile-top-adjustment);
+    margin-bottom: var(--space-footer-bottom-correction);
+    background: #292929;
+    line-height: 0;
+
+    @include mq(tablet) {
+      height: 400px;
+      margin-top: var(--space-footer-tablet-top-overlap);
+    }
+
+    @include mq(desktop) {
+      height: 460px;
+    }
+  }
+
+  .footer__media {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .footer__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: center 50%;
+    vertical-align: top;
+  }
+}

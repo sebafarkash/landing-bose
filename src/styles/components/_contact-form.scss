@@ -1,0 +1,13 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .contact-form__submit {
+    margin-top: var(--space-16);
+  }
+}
