@@ -33,7 +33,7 @@
 
     &:user-invalid,
     &:invalid:not(:placeholder-shown) {
-      border-color: #d93025;
+      border-color: var(--color-error);
     }
   }
 
