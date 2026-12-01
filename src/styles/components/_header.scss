@@ -1,0 +1,156 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    width: 100%;
+    padding-block: var(--space-24);
+
+    @include mq(tablet) {
+      padding-block: var(--space-32);
+    }
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header__logo {
+    display: inline-flex;
+    color: var(--color-text-primary);
+    border-radius: 4px;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-border-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  .header__logo-icon {
+    width: 120px;
+    height: 15px;
+
+    @include mq(tablet) {
+      width: 190px;
+      height: 24px;
+    }
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+
+    @include mq(tablet) {
+      gap: var(--space-32);
+    }
+  }
+
+  .header__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-12);
+    color: var(--color-text-primary);
+    text-decoration: none;
+    border-radius: 4px;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-border-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  .header__phone-number {
+    @include typography(call-to-order);
+
+    display: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+
+    @include mq(desktop) {
+      display: inline-block;
+    }
+  }
+
+  .header__phone:hover .header__phone-number,
+  .header__phone:focus-visible .header__phone-number {
+    opacity: 1;
+  }
+
+  .header__phone-icon {
+    width: 24px;
+    height: 24px;
+
+    @include mq(tablet) {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  .header__burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 24px;
+    height: 24px;
+    padding: 3px;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    border-radius: 4px;
+
+    @include mq(tablet) {
+      gap: 5px;
+      width: 32px;
+      height: 32px;
+      padding: 4px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-border-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  .menu-toggle:focus-visible ~ .header .header__burger {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 4px;
+  }
+
+  .header__burger-line {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: currentcolor;
+    border-radius: 1px;
+
+    @include mq(tablet) {
+      width: 24px;
+      height: 3px;
+    }
+  }
+
+  .header__burger:hover .header__burger-line--top,
+  .header__burger:focus-visible .header__burger-line--top {
+    width: 12px;
+
+    @include mq(tablet) {
+      width: 16px;
+    }
+  }
+
+  .header__burger:hover .header__burger-line--bottom,
+  .header__burger:focus-visible .header__burger-line--bottom {
+    width: 8px;
+
+    @include mq(tablet) {
+      width: 11px;
+    }
+  }
+}

@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .nav__list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-32);
+  }
+
+  .nav__link {
+    @include typography(navigation);
+
+    position: relative;
+    padding-bottom: 4px;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &::after {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      content: '';
+      background-color: currentcolor;
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-border-focus);
+      outline-offset: 4px;
+    }
+  }
+}

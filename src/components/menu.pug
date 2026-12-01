@@ -1,0 +1,21 @@
+include ../mixins/icon.pug
+
+aside#site-menu.menu(aria-label='Mobile and desktop navigation')
+  .l-container.menu__inner
+    .menu__top
+      a.menu__logo(href='#top', aria-label='Bose home')
+        +bose-logo-icon.menu__logo-icon
+
+      label.menu__close(for='menu-toggle')
+        span.visually-hidden Close navigation menu
+        +close-icon.menu__close-icon
+
+    nav.nav.menu__nav(aria-label='Primary')
+      ul.nav__list
+        each item in navItems
+          li.nav__item
+            a.nav__link(href=item.href)= item.label
+
+    .menu__contacts
+      a.menu__phone(href='tel:+12345555555') +1 234 555-55-55
+      a.menu__cta(href='tel:+12345555555') Call to order

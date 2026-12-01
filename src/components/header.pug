@@ -1,0 +1,17 @@
+include ../mixins/icon.pug
+
+header#top.header
+  .l-container.header__inner
+    a.header__logo(href='#top', aria-label='Bose home')
+      +bose-logo-icon.header__logo-icon
+
+    .header__actions
+      a.header__phone(href='tel:+12345555555', aria-label='Call +1 234 555-55-55')
+        span.header__phone-number +1 234 555-55-55
+        +phone-icon.header__phone-icon
+
+      label.header__burger(for='menu-toggle')
+        span.visually-hidden Open navigation menu
+        span.header__burger-line.header__burger-line--top
+        span.header__burger-line.header__burger-line--middle
+        span.header__burger-line.header__burger-line--bottom
