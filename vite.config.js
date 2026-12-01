@@ -25,6 +25,7 @@ export default defineConfig(({ command, isPreview }) => {
       }),
       pug({
         root: './src',
+        data: [],
       }),
       {
         name: 'bundle-picture-srcset',

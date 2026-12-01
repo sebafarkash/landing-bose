@@ -8,11 +8,14 @@ block meta
   meta(name='theme-color', content='#ffffff')
 
 block content
+  include ../data/bose.pug
+
   input#menu-toggle.menu-toggle.visually-hidden(
     type='checkbox',
     aria-label='Toggle navigation menu',
     aria-controls='site-menu'
   )
+
   include ../components/header.pug
   include ../components/menu.pug
 
