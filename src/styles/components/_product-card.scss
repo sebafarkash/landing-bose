@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .product-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card__media {
+    background-color: #fff;
+    margin-bottom: var(--space-32);
+    overflow: hidden;
+  }
+
+  .product-card__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  .product-card__title {
+    @include typography(body-bold);
+
+    margin-bottom: var(--space-8);
+    color: var(--color-text-primary);
+  }
+
+  .product-card__category {
+    @include typography(body);
+
+    margin-bottom: var(--space-12);
+    color: var(--color-text-primary);
+  }
+
+  .product-card__price {
+    @include typography(body-bold);
+
+    margin-top: auto;
+    color: var(--color-text-primary);
+  }
+}
