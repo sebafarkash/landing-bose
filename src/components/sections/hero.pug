@@ -1,0 +1,33 @@
+include ../../mixins/icon.pug
+
+section.hero
+  picture.hero__media
+    source(
+      type='image/avif',
+      srcset='/src/assets/images/hero-bg-640.avif 640w, /src/assets/images/hero-bg-1260.avif 1260w, /src/assets/images/hero-bg-2520.avif 2520w',
+      sizes='100vw'
+    )
+    source(
+      type='image/webp',
+      srcset='/src/assets/images/hero-bg-640.webp 640w, /src/assets/images/hero-bg-1260.webp 1260w, /src/assets/images/hero-bg-2520.webp 2520w',
+      sizes='100vw'
+    )
+    img.hero__img(
+      src='/src/assets/images/hero-bg-1260.jpg',
+      srcset='/src/assets/images/hero-bg-640.jpg 640w, /src/assets/images/hero-bg-1260.jpg 1260w, /src/assets/images/hero-bg-2520.jpg 2520w',
+      sizes='100vw',
+      alt='Woman listening to music on wireless Bose headphones',
+      width='1260',
+      height='720',
+      fetchpriority='high',
+      decoding='async'
+    )
+
+  .l-container.l-grid.hero__container
+    .hero__content
+      .soundwave.hero__soundwave
+        +soundwave-icon.soundwave__icon
+      h1.hero__title
+        | The world shades.
+        br
+        | Your music shines.
