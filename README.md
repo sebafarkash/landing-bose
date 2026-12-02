@@ -1,6 +1,25 @@
 # landing-bose
 
-Адаптивний лендінг Bose за макетом Figma. Варіант 3: BEM + `@layer`.
+Адаптивний лендінг Bose за макетом Figma. Фінальний проєкт з теми «CSS-методології та робочий процес верстки».
+
+- **Варіант:** 3. BEM + `@layer`
+- **Макет Figma:** <https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6703-88&p=f&t=tAUceb5DWq1YiU9g-0>
+- **Демо (GitHub Pages):** <https://sebafarkash.github.io/landing-bose/>
+
+Стек: Vite, Pug, SCSS, PostCSS (Autoprefixer + Browserslist), Stylelint, Prettier,
+husky + lint-staged. Сторінка працює без JavaScript.
+
+## Команди
+
+| Команда           | Що робить                                         |
+| ----------------- | ------------------------------------------------- |
+| `npm install`     | встановлює залежності                             |
+| `npm run dev`     | dev-сервер Vite                                   |
+| `npm run build`   | production-збірка в `dist/`                       |
+| `npm run preview` | локальний перегляд зібраної версії                |
+| `npm run lint`    | Stylelint + `prettier --check`                    |
+| `npm run format`  | форматування Prettier                             |
+| `npm run images`  | AVIF / WebP / JPG із `raw-images/` у `src/assets` |
 
 ## Декомпозиція сторінки на BEM-блоки
 
@@ -35,15 +54,16 @@ page
 
 | Блок              | Елементи                                                                                                | Модифікатори                               |
 | ----------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `page`            | `header`, `footer` (лише міксові класи для батьківського позиціонування)                                | —                                          |
 | `header`          | `inner`, `logo`, `logo-icon`, `actions`, `phone`, `phone-number`, `phone-icon`, `burger`, `burger-line` | `burger-line--top`, `--middle`, `--bottom` |
 | `menu`            | `inner`, `top`, `logo`, `logo-icon`, `close`, `close-icon`, `nav`, `contacts`, `phone`, `cta`           | —                                          |
 | `nav`             | `list`, `item`, `link`                                                                                  | —                                          |
 | `hero`            | `media`, `img`, `container`, `content`, `soundwave`, `title`                                            | —                                          |
 | `soundwave`       | `icon`                                                                                                  | —                                          |
 | `recommended`     | `title`, `item`                                                                                         | —                                          |
-| `product-card`    | `media`, `title`, `category`, `price`                                                                   | —                                          |
+| `product-card`    | `media`, `img`, `title`, `category`, `price`                                                            | —                                          |
 | `categories`      | `title`, `item`, `action`, `button`                                                                     | —                                          |
-| `category-card`   | `media`, `title`                                                                                        | `media--wide`, `media--narrow`             |
+| `category-card`   | `media`, `img`, `title`                                                                                 | `media--wide`, `media--narrow`             |
 | `benefits`        | `title`, `body`, `list`, `item`, `text`                                                                 | —                                          |
 | `contact-section` | `title`, `form`, `info`                                                                                 | —                                          |
 | `contact-form`    | `field`, `submit`                                                                                       | —                                          |
@@ -55,7 +75,7 @@ page
 
 Зовнішні відступи й позиціонування блок не задає сам: це робить батьківський
 блок через мікс, наприклад `product-card recommended__item`,
-`button contact-form__submit`.
+`button contact-form__submit`, `header page__header`, `footer page__footer`.
 
 ## Архітектура стилів
 
@@ -74,7 +94,7 @@ src/styles/
 └── main.scss
 ```
 
-`main.scss` лише підключає шари у потрібному порядку:
+`main.scss` підключає шари у потрібному порядку:
 
 ```scss
 @use 'reset' as *;
@@ -106,7 +126,7 @@ src/styles/
 - breakpoints — тільки через міксин `mq()` (mobile first).
 
 Правила перевіряє Stylelint (`selector-class-pattern` під BEM, `selector-max-id: 0`,
-`declaration-no-important`, `max-nesting-depth: 3`) та `scripts/check-architecture.mjs`.
+`declaration-no-important`, `max-nesting-depth: 3`).
 
 ### Порядок каскаду
 
@@ -134,3 +154,60 @@ reset  <  base  <  layout  <  components  <  utilities
 
 Browserslist проєкту (`last 2 Chrome / Firefox / Edge / Safari / iOS versions`)
 підтримує `@layer`; перевірка: `npx browserslist`.
+
+## Дизайн-токени
+
+Усі токени лежать у `src/styles/abstracts/_variables.scss` як SCSS-map-и
+(`$colors`, `$spacing`, `$typography`, `$radii`, `$shadows`, `$breakpoints`, `$grids`)
+і виводяться в `:root` як CSS custom properties (`--color-*`, `--space-*`, `--type-*`,
+`--grid-*`) у `base/_root.scss`.
+
+## Модульна сітка
+
+Сітка реалізована блоком `.l-grid` на CSS Grid разом із `.l-container`
+(поля й максимальна ширина). Параметри беруться з токенів `$grids`
+і потрапляють у змінні `--layout-columns`, `--layout-gutter`, `--layout-margin`,
+які перемикаються брейкпоінтами через міксин `mq()` (mobile first).
+
+| Ширина макета | Колонки | Колонка | Gutter | Margin | Контент |
+| ------------- | ------- | ------- | ------ | ------ | ------- |
+| 320           | 2       | 130px   | 20px   | 20px   | 280px   |
+| 744           | 6       | 80px    | 24px   | 72px   | 600px   |
+| 1260          | 12      | 63px    | 24px   | 120px  | 1020px  |
+
+Брейкпоінти: `tablet` — від 744px, `desktop` — від 1260px. Понад 1260px контент
+центрується, hero й нижній банер тягнуться на всю ширину.
+
+Елементи розміщені по колонках через `grid-column`: наприклад, картки
+«Recommended» на 744 займають колонки `2 / 6`, на 1260 — по `span 4`; галерея
+категорій чергує широкі й вузькі зображення (8 + 4 / 4 + 8 колонок на десктопі).
+Для звірки з макетом додайте модифікатор `l-grid--debug` до `.l-grid`.
+
+## Реалізація без JavaScript
+
+- **Меню:** відкривається через `:target` (`a[href="#site-menu"]` і `a[href="#menu-closed"]`),
+  іконки-кнопки мають `aria-label`, скрол сторінки блокується через `body:has(.menu:target)`.
+- **Hero та нижній банер:** `<picture>` з AVIF / WebP / JPG, `object-fit: cover` і
+  `object-position` за правилами Image logic; hero має `fetchpriority="high"`,
+  решта зображень — `loading="lazy"`.
+- **Стани:** hover телефону (з'являється номер) і бургера, кнопка default / hover / `:active`,
+  поля default / hover / `:focus-visible` / заповнене, `:focus-visible` для всіх інтерактивних елементів.
+- **Форма:** семантичні `label`, `type`, `name`, `autocomplete`, `required`, валідація через `:user-invalid`.
+
+## Скриншоти
+
+### Pixel perfect (PerfectPixel)
+
+| 320                               | 744                               | 1260                                |
+| --------------------------------- | --------------------------------- | ----------------------------------- |
+| ![320](docs/screenshots/320.png/) | ![744](docs/screenshots/744.png/) | ![1260](docs/screenshots/1260.png/) |
+
+### W3C Markup Validator
+
+![W3C Validator](docs/screenshots/W3C%20Validator.png)
+
+### PageSpeed Insights
+
+| Mobile                                 | Desktop                             |
+| -------------------------------------- | ----------------------------------- |
+| ![Mobile](docs/screenshots/mobile.png) | ![Desktop](docs/screenshots/pc.png) |
